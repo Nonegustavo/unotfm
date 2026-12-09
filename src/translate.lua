@@ -50,6 +50,7 @@ CHALLENGE ={"Challenge","Desafiar","Défi","Вызов","Desafiar","質疑","Wyz
 DRAW ={"Draw","Comprar","Tirer","Взять","Tomar","抽取卡牌","Wyciągnij","Húzás","Kart çek"},
 CHANGE_HAND ={"Change cards","Trocar cartas","Changer les cartes","Сменить карты","Cambiar Cartas","更換卡牌","Zmiana kart","Kártyák lecserélése","Değiştir"},
 CHAIR_ALLERT ={"Back to your chair!","Volte para sua cadeira!","Retournez a votre chaise!","Вернитесь к своему креслу!","¡Vuelve a tu silla!","返回你的座位!","Wróć na swój fotel!","Menj vissza a trónodhoz!","Sandalyenize geri dönün!"},
+SLOW_DOWN ={"You are doing actions too fast! Your actions will be ignored for a few seconds.","Você está fazendo ações rápido demais! Suas ações serão ignoradas por alguns segundos.","","","","","","",""},
 PROCESSING ={"Processing...","Processando...","","","","處理中...","Ładowanie...","Feldolgozás alatt...","İşleniyor..."},
 PLAYER_WON ={"%s won the game!","%s venceu o jogo!","%s a gagné la partie!","%s выиграл игру!","¡%s gana el juego!","%s 勝出了遊戲!","%s wygrał grę!","%s megnyerte a játékot!","%s oyunu kazandı!"},
 PLAYER_LOST ={"Everyone lost!","Todos perderam!","Tout le monde a perdu!","Все проиграли!","¡Todos han perdido!","所有人都輸了!","Wszyscy zgubieni!","Mindenki veszített!","Herkes kaybetti!"},

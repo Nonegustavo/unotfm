@@ -10,6 +10,54 @@ do
 	local runtime_threshold = 40
 	local _paused = false
 
+	-- Orçamento de runtime por jogador, para que um único jogador (ou poucos)
+	-- spammando inputs não consiga consumir o orçamento global da sala e
+	-- forçar a mensagem de "Processing...".
+	-- Posição do argumento que contém o nome do jogador em cada evento de input.
+	local INPUT_PLAYER_ARG = {
+		Keyboard = 1, Mouse = 1, ChatCommand = 1, ChatMessage = 1,
+		EmotePlayed = 1, TextAreaCallback = 2, PopupAnswer = 2,
+	}
+	-- Eventos em que o 4º argumento indica uma chamada interna do script
+	-- (autoplay / bots / callbacks encadeados), que não devem ser limitadas.
+	local INTERNAL_FLAG_ARG = {Mouse = true, TextAreaCallback = true}
+	local player_threshold = 20 -- ms "cobrados" por jogador a cada ciclo de 4s (metade do global)
+	local player_event_cost = 0.1 -- custo mínimo de cada evento (os.time tem resolução de 1ms)
+	local player_block_time = 5000 -- tempo (ms) que os inputs ficam ignorados ao estourar
+	local player_block_max = 30000 -- bloqueio máximo para quem reincide
+	local player_strike_reset = 60000 -- reincidências são esquecidas após esse tempo
+	local player_max_queued = 3 -- eventos de um jogador guardados enquanto a sala está pausada
+	local player_paused_cost = 1 -- custo de cada input enviado enquanto a sala está pausada
+	local pressure_threshold = 28 -- a partir desse runtime global a sala está "sob pressão"
+	local pressure_player_limit = 5 -- sob pressão, inputs de quem já gastou isso na janela são ignorados
+	local player_usage = {}
+	local player_queued = {}
+	local player_blocked = {}
+	local player_strikes = {}
+	local player_check = 0
+
+	local function blockPlayer(player)
+		local now = os_time()
+		local strike = player_strikes[player]
+		if not strike or strike.time + player_strike_reset < now then
+			strike = {count = 0}
+			player_strikes[player] = strike
+		end
+		strike.count = strike.count + 1
+		strike.time = now
+		player_usage[player] = 0
+		player_blocked[player] = now + math.min(player_block_time * strike.count, player_block_max)
+		tfm.exec.chatMessage("<r>"..translate(player, "SLOW_DOWN"), player)
+	end
+
+	local function chargePlayer(player, cost)
+		local usage = (player_usage[player] or 0) + cost
+		player_usage[player] = usage
+		if usage >= player_threshold then
+			blockPlayer(player)
+		end
+	end
+
 	local function runScheduledEvents()
 		local count, pointer = scheduled._count, scheduled._pointer
 
@@ -64,16 +112,38 @@ do
 			end
 
 			local schedule = name ~= "Loop"
+			local player_arg = INPUT_PLAYER_ARG[name]
+			local internal_flag = INTERNAL_FLAG_ARG[name]
 			local done, result
 			local event_fnc
 			event_fnc = function(a, b, c, d, e)
 				if ERROR then return false end
 				local start = os_time()
+
+				local player
+				if player_arg and not (internal_flag and d) then
+					player = player_arg == 1 and a or b
+					if type(player) ~= "string" or (BOT and BOT[player]) then
+						player = nil
+					elseif player_blocked[player] then
+						if player_blocked[player] > start then
+							return false
+						end
+						player_blocked[player] = nil
+					end
+				end
+
 				local this_check = math_floor(start / 4000)
+				if player_check ~= this_check then
+					-- janela própria, para não acumular durante as pausas (que duram 8s)
+					player_check = this_check
+					player_usage = {}
+				end
 				if runtime_check < this_check then
 					runtime_check = this_check
 					runtime = 0
 					paused = false
+					player_queued = {}
 
 					if not runScheduledEvents() then
 						runtime_check = this_check + 1
@@ -89,13 +159,33 @@ do
 						_paused = false
 					end
 				elseif paused then
+					if player then
+						-- spammar durante a pausa também consome o orçamento do jogador
+						chargePlayer(player, player_paused_cost)
+					end
 					if schedule then
+						if player then
+							-- não deixa um jogador encher a fila durante a pausa
+							local queued = player_queued[player] or 0
+							if queued >= player_max_queued then
+								return false
+							end
+							player_queued[player] = queued + 1
+						end
 						scheduled._count = scheduled._count + 1
 						scheduled[scheduled._count] = {event_fnc, a, b, c, d, e}
 					end
 					return
 				end
 
+				if player and runtime >= pressure_threshold and (player_usage[player] or 0) >= pressure_player_limit then
+					-- sala perto de pausar: prioriza quem gastou pouco e descarta quem já gastou bastante
+					chargePlayer(player, player_paused_cost)
+					return false
+				end
+
+				-- os eventos atrasados já contabilizaram o próprio tempo; não cobrar de novo
+				start = os_time()
 				done, result = pcall(caller, start + runtime_threshold - runtime, a, b, c, d, e)
 				if not done then
 					--TFM.chatMessage(result)
@@ -103,7 +193,12 @@ do
 					return stopScript(result, name, a, b, c, d, e)
 				end
 
-				runtime = runtime + (os_time() - start)
+				local elapsed = os_time() - start
+				runtime = runtime + elapsed
+
+				if player then
+					chargePlayer(player, elapsed + player_event_cost)
+				end
 
 				if runtime >= runtime_threshold then
 					if not _paused then
