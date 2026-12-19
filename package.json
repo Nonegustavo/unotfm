@@ -1,8 +1,7 @@
 {
   "devDependencies": {
     "jsdom": "latest",
-    "luamin": "latest",
-    "watch": "latest"
+    "luamin": "latest"
   },
   "scripts": {
     "build": "node build.js",

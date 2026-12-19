@@ -1,5 +1,4 @@
 const fs = require('fs');
-const watch = require('watch');
 
 // Concatenate a list of files or directories into a single output file
 var self = module.exports = function(input, outputPath, options) {
@@ -18,8 +17,15 @@ var self = module.exports = function(input, outputPath, options) {
     if (process.argv[2] == 'watch' && typeof currentlyWatching === 'undefined') {
         console.log('\x1b[32m%s\x1b[0m', 'Watching for changes...');
         currentlyWatching = true;
-        return watch.watchTree('src', function (f, curr, prev) {
-            self(input, outputPath, options);
+        self(input, outputPath, options);
+
+        // A single save can fire several events, so wait for them to settle
+        var rebuildTimer;
+        return fs.watch(options.watchDir, { recursive: true }, function() {
+            clearTimeout(rebuildTimer);
+            rebuildTimer = setTimeout(function() {
+                self(input, outputPath, options);
+            }, 100);
         });
     }
 
