@@ -6,6 +6,7 @@ onEvent("NewPlayer", function(p)
 		ui.addTextArea(4002, string.format("<p align='center'><b><a href='event:openinventory'>%s</a>", translate(p, "INVENTORY")), p, 715, 380, 80, 20, 0x324650, nil, 1, true)
 		translatedChatMessage("WELCOME_TEXT", p)
 		translatedChatMessage("WELCOME_DISCORD", p, CONFIG.discord)
+		translatedChatMessage("WELCOME_DISCARDIA", p, CONFIG.discardia)
 		if not PLAYER[p] then
 			PLAYER[p] = instanceData()
 		end

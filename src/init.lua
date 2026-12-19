@@ -32,6 +32,7 @@ TITLE = {
 CONFIG = {
 	UNO = "UNO!",
 	discord = "https://discord.gg/xu5GVuj",
+	discardia = "https://discardiagame.com",
 	rule = {},
 	banned = {},
 	chair = {},
