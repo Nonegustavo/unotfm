@@ -18,8 +18,8 @@ CHAIRLIST = {"random", "default", "red", "blue", "yellow", "green", "white", "cy
 	"mountain", "pikachu", "simpsons", "truelove", "eclipse", "toothless", "lightfury", 
 	"kratos", "shenlong", "spider", "otgw"}
 PANELLIST = {"default", "picnic", "metal", "paper", "carpet", "disco", "cloud", "circuit"}
-LIGHTLIST = {"yellow", "blue", "green", "red", "white", "pink", "orange", "shaman", "hard", "divine"}
-LIGHTLIST = {"yellow", "blue"}
+-- Available to everyone. Pink, orange, shaman, hard and divine are left out until they have their own images
+LIGHTLIST = {"yellow", "blue", "green", "red", "white"}
 
 window.create("INVENTORY", function(player, var, tab, page)
 	local txt, img = {119, 120, 121, 122, 123, 124, 125, 126, 127, 131, 132}, {}
@@ -115,7 +115,8 @@ function(player, var, tab, page)
 			local colorTag = ""
 			local text = "<p align='center'>"
 			local color = 0x102224
-			table.insert(img, tfm.exec.addImage(tableref[w][imgref], ":1", 93*(j-1)+x+39, 113*(i-1)+y+101, player))
+			local scale = tableref[w].imgMiniScale or {1, 1}
+			table.insert(img, tfm.exec.addImage(tableref[w][imgref], ":1", 93*(j-1)+x+39, 113*(i-1)+y+101, player, scale[1], scale[2]))
 			
 			if not PLAYER[player][inventory][w] then
 				text = text .. "<bl>" .. translate(player, "LOCKED")

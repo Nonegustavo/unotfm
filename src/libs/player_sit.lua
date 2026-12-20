@@ -19,8 +19,8 @@ function playerSit(p, chair, n)
 			chair.skin.id = pool[math.random(#pool)]
 		else
 			chair.skin.id = PLAYER[p].skinEquiped
-			chair.light = PLAYER[p].lightEquiped
 		end
+		chair.light = PLAYER[p].lightEquiped
 		chair.skin.img = {}
 		drawChair(n)
 		if not BOT[p] then

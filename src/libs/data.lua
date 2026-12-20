@@ -166,13 +166,20 @@ function saveData(p)
 	end
 end
 
+function unlockFreeLights(t)
+	for i, v in ipairs(LIGHTLIST) do
+		t[v] = t[v] or 1
+	end
+	return t
+end
+
 function instanceData()
 	return {
 		skin = {default=1},
 		rules = {},
 		trophy = {none=1},
 		flags = {default=1},
-		lights = {yellow=true},
+		lights = unlockFreeLights({}),
 		maps = {classic=true},
 		skinEquiped = "default",
 		trophyEquiped = "none",

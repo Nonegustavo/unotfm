@@ -26,9 +26,12 @@ onEvent("PlayerDataLoaded", function(p, data)
 			PLAYER[p].rules, PLAYER[p].packTail.rules = unpackRules(stats.rules)
 			PLAYER[p].trophy, PLAYER[p].packTail.trophy = unpackTrophy(stats.trophy)
 			PLAYER[p].flags, PLAYER[p].packTail.flags = unpackFlag(stats.flags or "1")
+			PLAYER[p].lights, PLAYER[p].packTail.lights = unpackLight(stats.lights or "1")
+			unlockFreeLights(PLAYER[p].lights)
 			PLAYER[p].skinEquiped = stats.skinEquiped
 			PLAYER[p].trophyEquiped = stats.trophyEquiped
 			PLAYER[p].flagEquipped = stats.flagEquipped or "default"
+			PLAYER[p].lightEquiped = PLAYER[p].lights[stats.lightEquiped or ""] and stats.lightEquiped or "yellow"
 			PLAYER[p].shadow = stats.shadow ~= "0"
 			PLAYER[p].challengePopup = stats.challengePopup ~= "0"
 			PLAYER[p].colorBlind = stats.colorblind == "1" or false

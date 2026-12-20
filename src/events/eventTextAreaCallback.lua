@@ -135,6 +135,11 @@ onEvent("TextAreaCallback", function(id, p, callback, ever)
 			window.update(p, "INVENTORY")
 			eventTextAreaCallback(id, p, "info".." "..arg[2].." "..arg[3], true)
 			saveData(p)
+		elseif arg[2] == "lights" and PLAYER[p].lights[arg[3]] then
+			PLAYER[p].lightEquiped = arg[3]
+			window.update(p, "INVENTORY")
+			eventTextAreaCallback(id, p, "info".." "..arg[2].." "..arg[3], true)
+			saveData(p)
 		end
 	elseif arg[1] == "info" and arg[2] and arg[3] then
 		local accept = {chairs = SKIN, panels = FLAG, lights = LIGHT}
@@ -154,6 +159,11 @@ onEvent("TextAreaCallback", function(id, p, callback, ever)
 			saveData(p)
 		elseif arg[2] == "panels" and PLAYER[p].flags[arg[3]] then
 			PLAYER[p].flags[arg[3]] = PLAYER[p].flags[arg[3]] == 2 and 1 or 2
+			window.update(p, "INFO_INVENTORY", arg[2], arg[3])
+			window.update(p, "INVENTORY")
+			saveData(p)
+		elseif arg[2] == "lights" and PLAYER[p].lights[arg[3]] then
+			PLAYER[p].lights[arg[3]] = PLAYER[p].lights[arg[3]] == 2 and 1 or 2
 			window.update(p, "INFO_INVENTORY", arg[2], arg[3])
 			window.update(p, "INVENTORY")
 			saveData(p)
