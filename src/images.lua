@@ -91,6 +91,7 @@ IMG = {
 				paradox = {mini="1678b4689bc.png", big="1678b4785cd.png"},
 				mimic = {mini="1678b46a7ea.png", big="1678b47a2be.png"},
 				oddeven = {mini="1678b46c247.png", big="1678b47beed.png"},
+				colortraffic = {mini="1a2ae600d1f.png", big="1a2ae8eb71f.png"},
 				justice = {mini="16793a19028.png", big="16793a1b1b7.png"},
 				mix1 = {mini="1678b46e52e.png", big="1678b47e3ef.png"},
 				mix2 = {mini="1678b4706f4.png", big="1678b4804ad.png"},
@@ -190,6 +191,7 @@ IMG = {
 				paradox = {mini="171481dd650.png", big="17148114baf.png"},
 				mimic = {mini="171481d2f95.png", big="1714810ab97.png"},
 				oddeven = {mini="171481db8b7.png", big="17148112e25.png"},
+				colortraffic = {mini="1a2ae8f0c8e.png", big="1a2ae8f3530.png"},
 				justice = {mini="171481c6557.png", big="17148101be6.png"},
 				mix1 = {mini="171481d49ed.png", big="1714810c278.png"},
 				mix2 = {mini="171481d65c5.png", big="1714810e136.png"},
@@ -321,5 +323,19 @@ IMG = {
 		blue = {orange="1662b7508e3.png", blue="17148576dfe.png"},
 		yellow = {orange="1662b74e95b.png", blue="17148574dc7.png"},
 		green = {orange="1662b7527ca.png", blue="17148578be0.png"},
+	},
+	colorTraffic = {
+		orange = {
+			red = "1a2ae913f4f.png",
+			blue = "1a2ae9028b4.png",
+			yellow = "1a2ae91e29f.png",
+			green = "1a2ae9095ea.png",
+		},
+		blue = {
+			red = "1a2ae904fb6.png",
+			blue = "1a2ae90e09c.png",
+			yellow = "1a2ae910260.png",
+			green = "1a2ae91b6d7.png",
+		},
 	},
 }

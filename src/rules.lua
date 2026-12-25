@@ -379,7 +379,7 @@ RULE = {
 		mission = "UNLOCK_RULE",
 		img = "161a5c60865.png",
 		imgDesc = "15c904433ae.png",
-		conflict = {"mess","peace","death","gift","trade","carousel","chair","spy","rain","equality","imitate","meeep","random","bomb","chess","rule","steal","web","thunder","clone","nochallenge","hell","nocombo","supercombo","luck","box","wish","ink","confuse","portal","batata","compass","draw99","curse","magnet","tornado","theft","simon","ban","dice","paradox","half","oddeven","mimic","mix","justice","share","key","nou","custom"},
+		conflict = {"mess","peace","death","gift","trade","carousel","chair","spy","rain","equality","imitate","meeep","random","bomb","chess","rule","steal","web","thunder","clone","nochallenge","hell","nocombo","supercombo","luck","box","wish","ink","confuse","portal","batata","compass","draw99","curse","magnet","tornado","theft","simon","ban","dice","paradox","half","oddeven","colortraffic","mimic","mix","justice","share","key","nou","custom"},
 		public = true,
 		type = "PASSIVE",
 	},
@@ -739,7 +739,7 @@ RULE = {
 		img = "161a5d1b7fa.png",
 		imgDesc = "1627e2bbbf0.png",
 		-- tracking
-		conflict = {"noaction","stack","sequence","perfection","neighbor","clean","death","gift","trade","carousel","chair","spy","rain","equality","imitate","meep","random","bomb","chess","rule","steal","web","thunder","clone","luck","box","wish","ink","confuse","portal","compass","batata","curse","magnet","tornado","theft","simon","ban","dice","paradox","half","oddeven","mimic","mix","justice","share","key","hell","bluegreen"},
+		conflict = {"noaction","stack","sequence","perfection","neighbor","clean","death","gift","trade","carousel","chair","spy","rain","equality","imitate","meep","random","bomb","chess","rule","steal","web","thunder","clone","luck","box","wish","ink","confuse","portal","compass","batata","curse","magnet","tornado","theft","simon","ban","dice","paradox","half","oddeven","colortraffic","mimic","mix","justice","share","key","hell","bluegreen"},
 		type = "PASSIVE",
 	},
 	limbo = {
@@ -908,6 +908,18 @@ RULE = {
 		rulecard = true,
 		public = true,
 		notMess = true,
+		type = "CARD",
+	},
+	colortraffic = {
+		name = "HOUSE_COLOR_TRAFFIC",
+		desc = "HOUSE_COLOR_TRAFFIC_DESC",
+		mission = "UNLOCK_RULE",
+		img = "1a2ae5fdfac.png",
+		imgDesc = "1a2ae5fad4c.png",
+		conflict = {"noaction","mess"},
+		card = {color={"red","blue","yellow","green"}},
+		rulecard = true,
+		public = true,
 		type = "CARD",
 	},
 	mimic = {

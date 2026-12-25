@@ -14,6 +14,9 @@ function oddeven(n)
 		tfm.exec.removeImage(ROUND.trafficImage)
 	end
 	ROUND.trafficImage = tfm.exec.addImage(IMG.misc[ROUND.traffic], "!1000", 265, 195)
+	if ROUND.colorTrafficList and showColorTrafficDisplay then
+		showColorTrafficDisplay()
+	end
 	ROUND.chair[n].action = {
 		name = "ODDEVEN",
 	}
