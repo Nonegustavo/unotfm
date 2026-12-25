@@ -47,6 +47,9 @@ onEvent("NewPlayer", function(p)
 			if ROUND.portal then
 				table.insert(ROUND.portal.img, tfm.exec.addImage(IMG.misc[ROUND.portal.side], "!50000", 0, 0, p))
 			end
+			if ROUND.colorTrafficList then
+				showColorTrafficDisplay(p)
+			end
 		elseif ROUND.state == "FINISH" then
 			showDeck(p)
 			--drawTopCard(p)

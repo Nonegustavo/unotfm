@@ -21,12 +21,15 @@ function portal(n)
 	ROUND.curseTime, ROUND.curseTime2 = ROUND.curseTime2, ROUND.curseTime
 	ROUND.simon, ROUND.simon2 = ROUND.simon2, ROUND.simon
 	ROUND.traffic, ROUND.traffic2 = ROUND.traffic2, ROUND.traffic
+	ROUND.colorTraffic, ROUND.colorTraffic2 = ROUND.colorTraffic2, ROUND.colorTraffic
+	ROUND.colorTrafficList, ROUND.colorTrafficList2 = ROUND.colorTrafficList2, ROUND.colorTrafficList
 	if ROUND.curseImage then
 		tfm.exec.removeImage(ROUND.curseImage)
 	end
 	if ROUND.trafficImage then
 		tfm.exec.removeImage(ROUND.trafficImage)
 	end
+	clearColorTrafficDisplay()
 	for i, v in pairs(ROUND.chair) do
 		if v.mode ~= "DELETED" then
 			v.hand, v.hand2 = v.hand2, v.hand
@@ -92,6 +95,9 @@ function portal(n)
 	end
 	if ROUND.traffic then
 		ROUND.trafficImage = tfm.exec.addImage(IMG.misc[ROUND.traffic], "!1000", 265, 195)
+	end
+	if ROUND.colorTrafficList then
+		showColorTrafficDisplay()
 	end
 	passTurn()
 	batataTimer(n)

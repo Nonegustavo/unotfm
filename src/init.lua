@@ -62,6 +62,7 @@ CONFIG = {
 	eventRate = 0.04, -- evento: 0.07, casual: 0.04
 	actualTimer = 0,
 	qtdRule = 73,
+	colorTrafficCount = 2,
 }
 
 ROUND = {}

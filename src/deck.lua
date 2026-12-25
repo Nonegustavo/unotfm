@@ -212,6 +212,11 @@ DECK = {
 		{"red","oddeven"},{"blue","oddeven"},{"yellow","oddeven"},{"green","oddeven"},
 		{"red","oddeven"},{"blue","oddeven"},{"yellow","oddeven"},{"green","oddeven"}
 	},
+	colortraffic = {
+		-- 8 cartas
+		{"red","colortraffic"},{"blue","colortraffic"},{"yellow","colortraffic"},{"green","colortraffic"},
+		{"red","colortraffic"},{"blue","colortraffic"},{"yellow","colortraffic"},{"green","colortraffic"}
+	},
 	bomb = {
 		-- 1 carta
 		{"black","bomb"}

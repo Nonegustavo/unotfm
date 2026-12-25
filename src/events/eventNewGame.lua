@@ -10,6 +10,7 @@ onEvent("NewGame", function()
 		ui.removeTextArea(i)
 	end
 	ui.removeTextArea(70)
+	ui.removeTextArea(71)
 	for i, v in pairs(CONFIG.chair) do
 		CONFIG.chair[i] = false
 	end

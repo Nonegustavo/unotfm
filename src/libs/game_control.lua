@@ -44,6 +44,7 @@ function canPlay(n, c)
 			local hell = ROUND.gameMode.hell and not (numeric or isNumeric(top)) -- satisfaz a regra do inferno
 			local peace = numeric or not (ROUND.chair[n].peace or (ROUND.gameMode.clean and #ROUND.chair[n].hand == 1)) -- satisfaz a regra da paz e final limpo
 			local traffic = not ROUND.traffic or not (trafficMatch[ROUND.traffic][card[2]] and #ROUND.chair[n].hand == 1) -- satisfaz a regra do par ou ímpar
+			local colorTraffic = not ROUND.colorTraffic or not (ROUND.colorTraffic[card[1]] and #ROUND.chair[n].hand == 1) -- satisfaz a regra do semáforo colorido
 			local matchSymbol = false
 			if ROUND.gameMode.neighbor and numeric then
 				matchSymbol = can[card[2]][1] == top[2] or can[card[2]][2] == top[2]
@@ -52,10 +53,10 @@ function canPlay(n, c)
 			end
 			local matchColor = card[1] == top[1] or (ROUND.gameMode.bluegreen and bg[card[1]] and bg[top[1]]) or card[1] == "black" -- combina a cor
 			local whiteList = not ROUND.chair[n].whiteList or ROUND.chair[n].whiteList[c]
-			return (hell or matchSymbol or matchColor) and peace and whiteList and traffic
+			return (hell or matchSymbol or matchColor) and peace and whiteList and traffic and colorTraffic
 		end
 	elseif ROUND.gameMode.jumpin and not ROUND.chair[ROUND.turn].action and card[2] ~= "black" and card[2] == top[2] and (card[1] == top[1] or (ROUND.gameMode.bluegreen and bg[card[1]] and bg[top[1]])) then -- condições pro corte
-		return (isNumeric(card) or not (ROUND.chair[n].peace or (ROUND.gameMode.clean and #ROUND.chair[n].hand == 1))) and (not ROUND.traffic or not (trafficMatch[ROUND.traffic][card[2]] and #ROUND.chair[n].hand == 1))
+		return (isNumeric(card) or not (ROUND.chair[n].peace or (ROUND.gameMode.clean and #ROUND.chair[n].hand == 1))) and (not ROUND.traffic or not (trafficMatch[ROUND.traffic][card[2]] and #ROUND.chair[n].hand == 1)) and (not ROUND.colorTraffic or not (ROUND.colorTraffic[card[1]] and #ROUND.chair[n].hand == 1))
 	end
 end
 
@@ -529,7 +530,7 @@ end
 function sortHand(hand)
 	table.sort(hand, function(a, b)
 		if type(a) == "table" and type(b) == "table" then
-			local s = {compass=-1, shield=0, n0=0, n1=1, n2=2, n3=3, n4=4, n5=5, n6=6, n7=7, n8=8, n9=9, skip=10, reverse=11, draw2=12, wild=13, simon=13, draw4=14, chair=15, carousel=16, spy=17 , flood=18, gift=19, imitate=20, death=21, peace=22, luck=23, web=24, box=25, wish=26, trade=27, meep=28, equality=29, rain=30, portal=31, rule=32, steal=33, thunder=34, ink=35, confuse=36, batata=37, curse=38, tornado=39, theft=40, ban=41, dice=42, paradox=43, oddeven=44, mimic=45, justice=46, key=47, share=48, pawn=60, rook=61, knight=62, bishop=63, queen=64, king=65, mix1=70, mix2=71, mix3=72, custom=80, clone=81, random=82, bomb=83, draw99=84, chest=100, magnet=200, half=300}
+			local s = {compass=-1, shield=0, n0=0, n1=1, n2=2, n3=3, n4=4, n5=5, n6=6, n7=7, n8=8, n9=9, skip=10, reverse=11, draw2=12, wild=13, simon=13, draw4=14, chair=15, carousel=16, spy=17 , flood=18, gift=19, imitate=20, death=21, peace=22, luck=23, web=24, box=25, wish=26, trade=27, meep=28, equality=29, rain=30, portal=31, rule=32, steal=33, thunder=34, ink=35, confuse=36, batata=37, curse=38, tornado=39, theft=40, ban=41, dice=42, paradox=43, oddeven=44, colortraffic=44.5, mimic=45, justice=46, key=47, share=48, pawn=60, rook=61, knight=62, bishop=63, queen=64, king=65, mix1=70, mix2=71, mix3=72, custom=80, clone=81, random=82, bomb=83, draw99=84, chest=100, magnet=200, half=300}
 			local c = {red=0, blue=1, yellow=2, green=3, black=4}
 			if a[1] == b[1] then
 				return s[a[2]] < s[b[2]]
